@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhận Code Web Theo Yêu Cầu | Hoang An Web Dev</title>
+  <meta name="description" content="Dịch vụ thiết kế và lập trình website theo yêu cầu chuyên nghiệp: Web Quảng cáo, Web Học tập LMS, Web Bán hàng. Cam kết chuẩn SEO, tối ưu tốc độ, chuẩn di động.">
+  <meta name="keywords" content="nhận code web theo yêu cầu, thiết kế website chuyên nghiệp, thiết kế web học tập, làm web bán hàng, thiết kế landing page, hoang an web dev">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nhận Code Web Theo Yêu Cầu | Hoang An Web Dev">
+  <meta property="og:description" content="Thiết kế và lập trình website chuẩn SEO, mượt mà, tối ưu tốc độ. Chuyên Web Quảng cáo, Web Học tập LMS, Web Mua bán.">
+  <meta property="og:image" content="assets/logo.png">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="shortcut icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+
+  <!-- Google Fonts - Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --ink: #0f172a; /* Slate 900 */
+      --muted: #475569; /* Slate 600 */
+      --line: #e2e8f0; /* Slate 200 */
+      --soft: #f8fafc; /* Slate 50 */
+      --blue: #4f46e5; /* Indigo 600 */
+      --blue-dark: #3730a3; /* Indigo 800 */
+      --blue-light: #e0e7ff; /* Indigo 50 */
+      --orange: #f97316; /* Orange 500 */
+      --orange-dark: #ea580c; /* Orange 600 */
+      --red: #ef4444; /* Red 500 */
+      --green: #10b981; /* Emerald 500 */
+      --white: #fff;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.12);
+      --radius-sm: 6px;
+      --radius: 12px;
+      --radius-lg: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: #ffffff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; transition: all 0.2s ease; }
+    button, input, select, textarea { font: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .nav {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 70px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      color: var(--ink);
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+    .nav-links a.active {
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .nav-links a.highlight-link {
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .nav-links a.highlight-link:hover {
+      background: var(--blue);
+      color: var(--white);
+    }
+    .nav-cta {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border-radius: var(--radius);
+      color: var(--white);
+      background: var(--blue);
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    }
+    .nav-cta:hover {
+      background: var(--blue-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3);
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: var(--radius);
+      cursor: pointer;
+      color: var(--white);
+      background: var(--blue);
+      font-weight: 700;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+    }
+    .btn:hover {
+      background: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+    }
+    .btn.orange {
+      background: var(--orange);
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.2);
+    }
+    .btn.orange:hover {
+      background: var(--orange-dark);
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+    }
+    .btn.ghost {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: none;
+    }
+    .btn.ghost:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: translateY(-2px);
+    }
+    .btn.ghost-zalo {
+      color: var(--white);
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      box-shadow: none;
+    }
+    .btn.ghost-zalo:hover {
+      background: rgba(16, 185, 129, 0.3);
+      border-color: rgba(16, 185, 129, 0.8);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.9) 50%, rgba(15, 23, 42, 0.6) 100%),
+        url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1800&q=85") center / cover;
+    }
+    .hero .container {
+      min-height: 600px;
+      display: grid;
+      align-items: center;
+      padding: 80px 0;
+    }
+    .hero-copy {
+      max-width: 760px;
+    }
+    .proof-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(79, 70, 229, 0.2);
+      border: 1px solid rgba(79, 70, 229, 0.4);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #a5b4fc;
+    }
+    h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(34px, 5.5vw, 56px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-lead {
+      max-width: 660px;
+      margin: 0 0 28px;
+      color: #cbd5e1;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .hero-price {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: var(--shadow-md);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .hero-price strong {
+      color: var(--red);
+      font-size: clamp(26px, 6vw, 36px);
+      line-height: 1;
+      font-weight: 800;
+    }
+    .hero-actions,
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 760px;
+      margin-top: 36px;
+    }
+    .trust-item {
+      padding: 16px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .trust-item span {
+      display: block;
+      margin-top: 4px;
+      color: #a5b4fc;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    section { padding: 80px 0; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .section-kicker {
+      margin: 0 0 10px;
+      color: var(--blue);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 3.5vw, 40px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .section-text {
+      max-width: 620px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .pricing {
+      background: var(--soft);
+    }
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .price-card {
+      position: relative;
+      padding: 32px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .price-card.hot {
+      border: 2px solid var(--blue);
+      box-shadow: var(--shadow-md);
+    }
+    .label {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      color: var(--blue-dark);
+      background: var(--blue-light);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .price-card.hot .label {
+      color: var(--white);
+      background: var(--blue);
+    }
+    .price-card h3 {
+      margin: 18px 0 10px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .price {
+      margin: 0 0 16px;
+      color: var(--blue);
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 800;
+    }
+    .price small {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .price-card ul,
+    .cv-list {
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 14.5px;
+      flex-grow: 1;
+    }
+    .price-card li,
+    .cv-list li {
+      display: flex;
+      gap: 10px;
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+    .price-card li::before,
+    .cv-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 800;
+    }
+    .no-risk {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .risk-main,
+    .risk-side {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .risk-main {
+      border-left: 6px solid var(--blue);
+    }
+    .risk-main strong {
+      display: block;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .risk-main span,
+    .risk-side p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .risk-side strong {
+      display: block;
+      font-size: 22px;
+      color: var(--blue);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .teachers {
+      background: var(--white);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      min-height: 42px;
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .filter-btn.active {
+      color: var(--white);
+      background: var(--blue);
+      border-color: var(--blue);
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    }
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .teacher-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .teacher-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .teacher-top {
+      min-height: 160px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      color: var(--white);
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    }
+    .teacher-top.native {
+      background: linear-gradient(135deg, #1e293b, #475569);
+    }
+    .teacher-top.premium {
+      background: linear-gradient(135deg, #0f172a, #f97316);
+    }
+    .avatar {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 26px;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+    .teacher-top h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .teacher-body {
+      padding: 24px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      min-height: 26px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: var(--blue-dark);
+      background: var(--blue-light);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .teacher-body p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .teacher-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .mini-btn {
+      min-height: 42px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-btn.solid {
+      border: 0;
+      background: var(--blue);
+      color: var(--white);
+    }
+    .mini-btn.solid:hover {
+      background: var(--blue-dark);
+    }
+
+    .lead-form-section {
+      color: var(--white);
+      background:
+        linear-gradient(100deg, rgba(15, 23, 42, 0.98), rgba(79, 70, 229, 0.9)),
+        url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85") center / cover;
+    }
+    .lead-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .lead-points {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .lead-point {
+      padding: 16px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+    .form-box {
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: var(--shadow-lg);
+    }
+    .form-box h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .form-box p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .form-grid {
+      display: grid;
+      gap: 16px;
+    }
+    label {
+      display: grid;
+      gap: 8px;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    input, select, textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      outline: none;
+      background: var(--white);
+      color: var(--ink);
+      transition: all 0.2s ease;
+      font-size: 15px;
+    }
+    textarea {
+      padding: 12px 16px;
+      resize: vertical;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #94a3b8;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+    .form-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .floating-contact {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: grid;
+      gap: 10px;
+    }
+    .float-btn {
+      min-width: 56px;
+      min-height: 56px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      border-radius: 999px;
+      color: var(--white);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+      font-weight: 800;
+      transition: all 0.2s ease;
+    }
+    .float-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3);
+    }
+    .float-call { background: var(--blue); }
+    .float-zalo { background: #0068ff; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+    }
+    .modal.open { display: flex; }
+    .modal-panel {
+      width: min(900px, 100%);
+      max-height: min(860px, calc(100vh - 48px));
+      overflow: auto;
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: var(--shadow-lg);
+      animation: modalOpen 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes modalOpen {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .close-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 22px;
+      line-height: 1;
+      transition: all 0.2s ease;
+      display: grid;
+      place-items: center;
+    }
+    .close-btn:hover {
+      background: var(--soft);
+      border-color: var(--muted);
+    }
+    .modal-body {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+    .cv-sidebar {
+      padding: 28px;
+      border-right: 1px solid var(--line);
+      background: var(--soft);
+    }
+    .cv-main { padding: 28px; }
+    .cv-photo {
+      width: 90px;
+      height: 90px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border-radius: var(--radius);
+      color: var(--white);
+      background: var(--blue);
+      font-size: 30px;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+    .cv-meta {
+      display: grid;
+      gap: 8px;
+      margin: 20px 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .cv-block { margin-top: 24px; }
+    .cv-block h3 {
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+    .tech-pill {
+      display: inline-block;
+      margin: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero .container { min-height: auto; padding: 60px 0; }
+      .price-grid,
+      .teacher-grid,
+      .lead-wrap,
+      .modal-body,
+      .no-risk { grid-template-columns: 1fr; }
+      .trust-row { grid-template-columns: 1fr; }
+      .cv-sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+    @media (max-width: 640px) {
+      .nav { width: min(100% - 24px, 1120px); }
+      .brand span:last-child {
+        max-width: 160px;
+        line-height: 1.15;
+      }
+      .nav-cta {
+        min-height: 38px;
+        padding: 0 12px;
+        font-size: 13px;
+      }
+      .hero {
+        background-position: 60% center;
+      }
+      .hero .container {
+        padding: 48px 0;
+      }
+      h1 { font-size: 32px; }
+      .hero-lead { font-size: 16px; }
+      .hero-price {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+      }
+      .hero-actions .btn,
+      .form-actions .btn { width: 100%; }
+      section { padding: 48px 0; }
+      .section-head { display: block; }
+      .teacher-grid { grid-template-columns: 1fr; }
+      .teacher-actions { grid-template-columns: 1fr; }
+      .floating-contact {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        grid-template-columns: 1fr 1fr;
+      }
+      .float-btn { min-height: 52px; }
+      .modal { padding: 12px; }
+      .modal-panel { max-height: calc(100vh - 24px); }
+      .modal-head,
+      .cv-sidebar,
+      .cv-main,
+      .form-box { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="Hoang An Logo">
+        <span>Hoang An Web Dev</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Trang chủ</a>
+        <a href="mau-web.html">Dự án mẫu</a>
+        <a href="bang-gia.html">Bảng giá</a>
+      </div>
+      <a class="nav-cta" href="https://zalo.me/0326046230">Zalo: 0326046230</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <span class="proof-pill">Thiết kế Website Chuyên Nghiệp - Bàn giao trọn gói</span>
+          <h1>Nhận Code Web Theo Yêu Cầu, Đẹp, Tốc Độ Cao, Chuẩn SEO.</h1>
+          <p class="hero-lead">Chuyên lập trình và tối ưu hóa Web Quảng cáo, Web Học tập LMS, Web Mua bán. Hỗ trợ trọn gói từ thiết kế giao diện đến triển khai máy chủ.</p>
+          <div class="hero-price">
+            <span>Chi phí chỉ từ</span>
+            <strong>800k - 3Tr</strong>
+          </div>
+          <div class="hero-actions">
+            <a class="btn" href="#register">Gửi yêu cầu thiết kế</a>
+            <a class="btn orange" href="https://zalo.me/0326046230">Nhắn Zalo Ngay</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item">Tốc độ siêu nhanh <span>Điểm Google PageSpeed > 90</span></div>
+            <div class="trust-item">Bàn giao source code <span>Làm chủ mã nguồn, tự do phát triển</span></div>
+            <div class="trust-item">Hỗ trợ trọn gói <span>Tên miền, Hosting, SEO, Bảo mật</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Giải pháp trọn gói</p>
+            <h2>3 Dòng Website Phổ Biến Nhất</h2>
+            <p class="section-text">Báo giá minh bạch, tối ưu theo từng mục đích kinh doanh và đào tạo của bạn.</p>
+          </div>
+          <a class="btn" href="bang-gia.html">Xem bảng giá chi tiết</a>
+        </div>
+
+        <div class="price-grid">
+          <article class="price-card">
+            <span class="label">Tối ưu chuyển đổi</span>
+            <h3>Web Quảng Cáo</h3>
+            <p class="price">1Tr <small>/ Landing Page</small></p>
+            <ul>
+              <li>Thiết kế tối ưu Landing Page bán hàng.</li>
+              <li>Hiệu ứng mượt mà, chuyển động đẹp.</li>
+              <li>SEO tốt, dễ chạy quảng cáo Ads.</li>
+              <li>Form liên hệ tự động gửi về Zalo/Email.</li>
+            </ul>
+          </article>
+          <article class="price-card hot">
+            <span class="label">Giải pháp đào tạo</span>
+            <h3>Web Học Tập LMS</h3>
+            <p class="price">1.5Tr <small>/ hệ thống</small></p>
+            <ul>
+              <li>Quản lý khóa học & video bài giảng bài bản.</li>
+              <li>Chống tải video trái phép, bảo mật cao.</li>
+              <li>Thi trắc nghiệm tính điểm online.</li>
+              <li>Hệ thống tài khoản học viên và thanh toán.</li>
+            </ul>
+          </article>
+          <article class="price-card">
+            <span class="label">Kinh doanh online</span>
+            <h3>Web Mua Bán</h3>
+            <p class="price">2Tr <small>/ cửa hàng</small></p>
+            <ul>
+              <li>Cửa hàng online, giỏ hàng, đặt hàng nhanh.</li>
+              <li>Bộ lọc sản phẩm thông minh, tìm kiếm nhanh.</li>
+              <li>Tích hợp thanh toán QR Code ngân hàng.</li>
+              <li>Bảng quản trị đơn hàng và doanh thu trực quan.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="no-risk">
+          <div class="risk-main">
+            <strong>Bàn giao toàn bộ source code (mã nguồn gốc). Cam kết không giam code.</strong>
+            <span>Học viên / Doanh nghiệp hoàn toàn làm chủ hệ thống, có thể dễ dàng nâng cấp, thay đổi máy chủ hoặc tự triển khai theo nhu cầu mà không lo bị ràng buộc công nghệ.</span>
+          </div>
+          <div class="risk-side">
+            <strong>Tối ưu SEO & Tốc độ</strong>
+            <p>Code thuần sạch, tối ưu hóa CSS/JS giúp đạt điểm Google PageSpeed cao nhất, tăng thứ hạng SEO Google.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="teachers" id="templates">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Khẳng định chất lượng</p>
+            <h2>Kho Giao Diện Mẫu & Công Nghệ</h2>
+            <p class="section-text">Xem chi tiết thông số kỹ thuật, các trang tính năng và cấu trúc của từng dòng website mẫu dưới đây.</p>
+          </div>
+          <a class="btn" href="mau-web.html">Xem kho mẫu web</a>
+        </div>
+
+        <div class="filters" role="group" aria-label="Lọc mẫu web theo thể loại">
+          <button class="filter-btn active" type="button" data-filter="all">Tất cả</button>
+          <button class="filter-btn" type="button" data-filter="Web Quảng cáo">Web Quảng cáo</button>
+          <button class="filter-btn" type="button" data-filter="Web Học tập">Web Học tập</button>
+          <button class="filter-btn" type="button" data-filter="Web Mua bán">Web Mua bán</button>
+        </div>
+
+        <div class="teacher-grid" id="templatesGrid"></div>
+      </div>
+    </section>
+
+    <section class="lead-form-section" id="register">
+      <div class="container lead-wrap">
+        <div>
+          <p class="section-kicker" style="color:#fff">Nhận báo giá</p>
+          <h2>Để lại yêu cầu, nhận tư vấn và báo giá miễn phí.</h2>
+          <p class="hero-lead">Chỉ cần Zalo và yêu cầu cơ bản. Tôi sẽ phân tích tính năng, ngân sách phù hợp và đề xuất công nghệ tối ưu nhất.</p>
+          <div class="lead-points">
+            <div class="lead-point">Nhận bản thiết kế mẫu trong 24 giờ đầu.</div>
+            <div class="lead-point">Báo giá rõ ràng, trọn gói, không chi phí phát sinh.</div>
+            <div class="lead-point">Bàn giao toàn bộ mã nguồn & hướng dẫn vận hành chi tiết.</div>
+          </div>
+        </div>
+
+        <form class="form-box" id="leadForm">
+          <h3>Gửi Yêu Cầu Thiết Kế Web</h3>
+          <p>Điền nhanh trong 15 giây. Thông tin sẽ được tự động soạn thành tin nhắn Zalo gửi trực tiếp cho tôi.</p>
+          <div class="form-grid">
+            <label>
+              Tên của bạn / Tên doanh nghiệp
+              <input name="name" type="text" placeholder="Ví dụ: Anh Hoàng - Shop Thời Trang" required>
+            </label>
+            <label>
+              Số điện thoại (có Zalo)
+              <input name="phone" type="tel" placeholder="Ví dụ: 0326046230" required>
+            </label>
+            <label>
+              Loại website cần thiết kế
+              <select name="type">
+                <option value="Web Quảng Cáo (Landing Page)">Web Quảng Cáo (Landing Page)</option>
+                <option value="Web Học Tập LMS">Web Học Tập LMS</option>
+                <option value="Web Mua Bán (Cửa hàng)">Web Mua Bán (Cửa hàng)</option>
+                <option value="Web Theo Yêu Cầu Riêng">Web Theo Yêu Cầu Riêng</option>
+              </select>
+            </label>
+            <label>
+              Yêu cầu cụ thể & Ngân sách dự kiến
+              <textarea name="details" rows="3" placeholder="Ví dụ: Cần web bán quần áo tích hợp QR Momo, ngân sách khoảng 4-5 triệu..." required></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="btn" type="submit">Gửi yêu cầu qua Zalo</button>
+              <a class="btn orange" href="mailto:nguyenhoangan20122007@gmail.com">Gửi qua Email</a>
+            </div>
+          </div>
+          <div class="form-note" id="formNote">Liên hệ trực tiếp: Zalo 0326046230 | Email: nguyenhoangan20122007@gmail.com</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="floating-contact" aria-label="Liên hệ nhanh">
+    <a class="float-btn float-call" href="tel:0326046230">Gọi</a>
+    <a class="float-btn float-zalo" href="https://zalo.me/0326046230">Zalo</a>
+  </div>
+
+  <div class="modal" id="cvModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">Chi tiết mẫu website</h2>
+        <button class="close-btn" type="button" aria-label="Đóng" id="closeModal">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const templates = [
+      {
+        id: "web-quang-cao",
+        name: "Mẫu Web Quảng Cáo Pro",
+        initials: "QC",
+        category: "Web Quảng cáo",
+        price: "Từ 1Tr",
+        techStack: "HTML5, CSS3, ES6 Javascript, AOS, SEO Meta Tags",
+        pages: ["Trang chủ (Landing Page)", "Popup Form mua hàng nhanh", "Trang cảm ơn (Thank You Page)"],
+        features: [
+          "Tốc độ load trang cực đỉnh (< 1 giây)",
+          "Thiết kế chuyển động mượt mà khi cuộn trang",
+          "Tích hợp đo lường quảng cáo Facebook Pixel, Google Analytics",
+          "Form liên hệ tự động gửi về Email hoặc Google Sheet",
+          "Chuẩn thiết kế Mobile First"
+        ],
+        description: "Mẫu giao diện Landing Page bán hàng / giới thiệu dự án và dịch vụ được thiết kế tối ưu chuyển đổi tối đa. Hiệu ứng động kích thích thị giác người xem giúp tăng doanh số chạy Ads.",
+        cvImage: "",
+        cardStyle: "premium"
+      },
+      {
+        id: "web-hoc-tap",
+        name: "Mẫu Web Học Tập LMS Pro",
+        initials: "HT",
+        category: "Web Học tập",
+        price: "Từ 1.5Tr",
+        techStack: "React.js (NextJS), TailwindCSS, Node.js (Express), MongoDB, AWS S3",
+        pages: ["Trang chủ", "Danh sách khóa học", "Chi tiết khóa học & Bài học Video", "Trang làm bài kiểm tra trắc nghiệm", "Trang cá nhân học viên", "Dashboard Quản trị viên (Admin)"],
+        features: [
+          "Bảo mật luồng phát video, chống download bài giảng",
+          "Làm bài thi trắc nghiệm online giới hạn thời gian",
+          "Tự động xuất chứng nhận hoàn thành khóa học dạng PDF",
+          "Tích hợp nạp tiền tự động qua QR Code ngân hàng (Cassso)",
+          "Thống kê tiến trình học và doanh thu khóa học trực quan"
+        ],
+        description: "Hệ thống quản lý khóa học bài bản (LMS), đáp ứng đầy đủ nghiệp vụ quản lý đào tạo, bán khóa học trực tuyến. Thích hợp cho cá nhân kinh doanh tri thức và các trung tâm giáo dục.",
+        cvImage: "",
+        cardStyle: "native"
+      },
+      {
+        id: "web-mua-ban",
+        name: "Mẫu Web Mua Bán Fashion Pro",
+        initials: "MB",
+        category: "Web Mua bán",
+        price: "Từ 2Tr",
+        techStack: "Vue.js, Bootstrap 5, Laravel PHP (API), MySQL, JWT Auth",
+        pages: ["Trang chủ", "Cửa hàng & Danh mục", "Chi tiết sản phẩm", "Giỏ hàng", "Trang điền thông tin & Thanh toán QR", "Trang quản trị (Admin) quản lý tồn kho, đơn hàng"],
+        features: [
+          "Bộ lọc sản phẩm siêu nhanh theo màu sắc, kích cỡ, phân loại",
+          "Giỏ hàng Ajax thông minh không reload trang",
+          "Tự động tính phí vận chuyển theo khu vực (GHTK API)",
+          "Quản lý mã giảm giá, chương trình khuyến mãi linh hoạt",
+          "Báo đơn hàng mới tức thì về Telegram nhóm Admin"
+        ],
+        description: "Mẫu website thương mại điện tử chuyên nghiệp, giỏ hàng mượt mà, cấu trúc chuẩn UX/UI giúp nâng cao trải nghiệm mua hàng và giữ chân khách hàng.",
+        cvImage: "",
+        cardStyle: "premium"
+      }
+    ];
+
+    const templatesGrid = document.getElementById("templatesGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const modal = document.getElementById("cvModal");
+    const modalBody = document.getElementById("modalBody");
+    const modalTitle = document.getElementById("modalTitle");
+    const closeModal = document.getElementById("closeModal");
+    const leadForm = document.getElementById("leadForm");
+    const formNote = document.getElementById("formNote");
+
+    function listItems(items) {
+      return items.map(item => `<li>${item}</li>`).join("");
+    }
+
+    function renderTemplates(filter = "all") {
+      const visibleTemplates = filter === "all"
+        ? templates
+        : templates.filter(item => item.category === filter);
+
+      if (visibleTemplates.length === 0) {
+        templatesGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--muted); padding: 40px 0;">Không tìm thấy mẫu website phù hợp.</p>`;
+        return;
+      }
+
+      templatesGrid.innerHTML = visibleTemplates.map(item => `
+        <article class="teacher-card">
+          <div class="teacher-top ${item.cardStyle}">
+            <div class="avatar">${item.initials}</div>
+            <h3>${item.name}</h3>
+          </div>
+          <div class="teacher-body">
+            <div class="tags">
+              <span class="tag">${item.category}</span>
+              <span class="tag">${item.price}</span>
+            </div>
+            <p>${item.description}</p>
+            <div class="teacher-actions">
+              <button class="mini-btn solid" type="button" data-id="${item.id}">Xem Thông Số Kỹ Thuật</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openTemplateModal(id) {
+      const item = templates.find(temp => temp.id === id);
+      if (!item) return;
+
+      modalTitle.textContent = item.name;
+      
+      const techStackPills = item.techStack.split(", ").map(tech => `<span class="tech-pill">${tech}</span>`).join("");
+
+      modalBody.innerHTML = `
+        <aside class="cv-sidebar">
+          <div class="cv-photo">${item.initials}</div>
+          <h3>${item.category}</h3>
+          <div class="cv-meta">
+            <span>Chi phí tối thiểu: <strong>${item.price}</strong></span>
+            <span>Thời gian bàn giao: 3 - 7 ngày</span>
+          </div>
+          <div class="cv-block">
+            <h3>Công nghệ sử dụng</h3>
+            <div style="margin-top:10px;">
+              ${techStackPills}
+            </div>
+          </div>
+        </aside>
+        <section class="cv-main">
+          <div class="cv-block" style="margin-top:0">
+            <h3>Mô tả chi tiết</h3>
+            <p>${item.description}</p>
+          </div>
+          <div class="cv-block">
+            <h3>Cấu trúc trang (Sitemap)</h3>
+            <ul class="cv-list">
+              ${listItems(item.pages)}
+            </ul>
+          </div>
+          <div class="cv-block">
+            <h3>Các tính năng nổi bật</h3>
+            <ul class="cv-list">
+              ${listItems(item.features)}
+            </ul>
+          </div>
+        </section>
+      `;
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeTemplateModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        renderTemplates(button.dataset.filter);
+      });
+    });
+
+    templatesGrid.addEventListener("click", event => {
+      const btn = event.target.closest("[data-id]");
+      if (btn) openTemplateModal(btn.dataset.id);
+    });
+
+    closeModal.addEventListener("click", closeTemplateModal);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeTemplateModal();
+    });
+    window.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeTemplateModal();
+    });
+
+    leadForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(leadForm);
+      const message = `Em muốn nhận tư vấn thiết kế website.%0ATên/Doanh nghiệp: ${encodeURIComponent(data.get("name"))}%0ASĐT/Zalo: ${encodeURIComponent(data.get("phone"))}%0ALoại web: ${encodeURIComponent(data.get("type"))}%0AYêu cầu chi tiết: ${encodeURIComponent(data.get("details"))}`;
+      formNote.textContent = "Đang kết nối Zalo...";
+      window.location.href = `https://zalo.me/0326046230?text=${message}`;
+    });
+
+    renderTemplates();
+  </script>
+</body>
+</html>

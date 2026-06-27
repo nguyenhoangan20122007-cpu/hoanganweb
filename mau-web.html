@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kho Giao Diện Website Mẫu | Hoang An Web Dev</title>
+  <meta name="description" content="Khám phá kho giao diện mẫu website hiện đại của Hoang An Web Dev: Web Quảng cáo, Web Học tập LMS, Web Bán hàng. Tối ưu sẵn trải nghiệm người dùng và chuẩn SEO.">
+  <meta name="keywords" content="mẫu website đẹp, kho giao diện web, giao diện landing page, thiết kế web học trực tuyến, mẫu web bán hàng, hoang an web dev">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kho Giao Diện Website Mẫu | Hoang An Web Dev">
+  <meta property="og:description" content="Tổng hợp các giao diện website mẫu hiện đại, tối ưu chuẩn SEO và chuẩn di động của Hoang An Web Dev.">
+  <meta property="og:image" content="assets/logo.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="shortcut icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  
+  <!-- Google Fonts - Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --ink: #0f172a; /* Slate 900 */
+      --muted: #475569; /* Slate 600 */
+      --line: #e2e8f0; /* Slate 200 */
+      --soft: #f8fafc; /* Slate 50 */
+      --blue: #4f46e5; /* Indigo 600 */
+      --blue-dark: #3730a3; /* Indigo 800 */
+      --blue-light: #e0e7ff; /* Indigo 50 */
+      --green: #10b981; /* Emerald 500 */
+      --red: #ef4444;
+      --white: #fff;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.12);
+      --radius-sm: 6px;
+      --radius: 12px;
+      --radius-lg: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: #f8fafc;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; transition: all 0.2s ease; }
+    button { font: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .nav {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 70px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+    .nav-links a.active {
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .nav-links a.highlight-link {
+      color: var(--blue);
+      background: var(--blue-light);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .nav-links a.highlight-link:hover {
+      background: var(--blue);
+      color: var(--white);
+    }
+    .nav-cta,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: var(--radius);
+      color: var(--white);
+      background: var(--green);
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 0;
+    }
+    .nav-cta:hover,
+    .btn:hover {
+      background: #059669;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.3);
+    }
+
+    .page-hero {
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.9) 50%, rgba(15, 23, 42, 0.6) 100%),
+        url("https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1600&q=80") center / cover;
+    }
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .page-hero .container {
+      padding: 80px 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      min-height: 32px;
+      align-items: center;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #c7d2fe;
+    }
+    h1 {
+      max-width: 800px;
+      margin: 20px 0 16px;
+      font-size: clamp(34px, 5.5vw, 54px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      max-width: 660px;
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 17.5px;
+      line-height: 1.6;
+    }
+    section { padding: 80px 0; }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 3.5vw, 40px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .section-text {
+      max-width: 710px;
+      margin: 0 0 32px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      min-height: 42px;
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .filter-btn.active {
+      color: #fff;
+      border-color: var(--blue);
+      background: var(--blue);
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    }
+    .teachers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .teacher-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      box-shadow: var(--shadow);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .teacher-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .teacher-photo {
+      min-height: 210px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      color: #fff;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    }
+    .teacher-photo.native {
+      background: linear-gradient(135deg, #1e293b, #475569);
+    }
+    .teacher-photo.premium {
+      background: linear-gradient(135deg, #0f172a, #f97316);
+    }
+    .avatar {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 80px;
+      height: 80px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+    .teacher-photo h2 {
+      max-width: 100%;
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .teacher-body { padding: 24px; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      min-height: 26px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: var(--blue-dark);
+      background: var(--blue-light);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .teacher-body p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .teacher-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .solid-btn {
+      min-height: 42px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      color: var(--white);
+      background: var(--blue);
+    }
+    .solid-btn:hover {
+      background: var(--blue-dark);
+    }
+
+    .floating-contact {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 30;
+      display: flex;
+      gap: 10px;
+    }
+    .float-btn {
+      min-width: 56px;
+      min-height: 56px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+      font-weight: 800;
+      transition: all 0.2s ease;
+    }
+    .float-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3);
+    }
+    .float-call { background: var(--blue); }
+    .float-zalo { background: #0068ff; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+    }
+    .modal.open { display: flex; }
+    .modal-panel {
+      width: min(900px, 100%);
+      max-height: min(860px, calc(100vh - 48px));
+      overflow: auto;
+      border-radius: var(--radius-lg);
+      background: #fff;
+      box-shadow: var(--shadow-lg);
+      animation: modalOpen 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes modalOpen {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .close-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      cursor: pointer;
+      font-size: 22px;
+      line-height: 1;
+      transition: all 0.2s ease;
+      display: grid;
+      place-items: center;
+    }
+    .close-btn:hover {
+      background: var(--soft);
+      border-color: var(--muted);
+    }
+    .modal-body {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+    .cv-sidebar {
+      padding: 28px;
+      border-right: 1px solid var(--line);
+      background: var(--soft);
+    }
+    .cv-main { padding: 28px; }
+    .cv-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 30px;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+    .cv-meta {
+      display: grid;
+      gap: 8px;
+      margin: 20px 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .cv-block { margin-top: 24px; }
+    .cv-block h3 {
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .cv-list {
+      padding: 0;
+      margin: 20px 0 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .cv-list li {
+      display: flex;
+      gap: 10px;
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+    .cv-list li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 800;
+    }
+    .tech-pill {
+      display: inline-block;
+      margin: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .teachers-grid { grid-template-columns: 1fr 1fr; }
+      .modal-body { grid-template-columns: 1fr; }
+      .cv-sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+    @media (max-width: 640px) {
+      .nav { width: min(100% - 24px, 1120px); }
+      .brand span:last-child { max-width: 160px; line-height: 1.15; }
+      .nav-cta { min-height: 38px; padding: 0 12px; font-size: 13px; }
+      .container { width: min(100% - 24px, 1120px); }
+      .page-hero .container { padding: 48px 0; }
+      section { padding: 48px 0; }
+      .teachers-grid,
+      .teacher-actions { grid-template-columns: 1fr; }
+      .floating-contact {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+      }
+      .float-btn { flex: 1; }
+      .modal { padding: 12px; }
+      .modal-panel { max-height: calc(100vh - 24px); }
+      .modal-head,
+      .cv-sidebar,
+      .cv-main { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="Hoang An Logo">
+        <span>Hoang An Web Dev</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="mau-web.html" class="active">Dự án mẫu</a>
+        <a href="bang-gia.html">Bảng giá</a>
+      </div>
+      <a class="nav-cta" href="https://zalo.me/0326046230">Zalo: 0326046230</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Dự án & Thử nghiệm</span>
+        <h1>Kho mẫu website được code sẵn chuẩn SEO & mượt mà.</h1>
+        <p class="lead">Học viên và khách hàng có thể kiểm tra trực quan thông số, cấu trúc tính năng và công nghệ áp dụng cho từng dự án mẫu.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Kho dự án mẫu</h2>
+        <p class="section-text">Danh mục các sản phẩm website mẫu phục vụ quảng cáo, hệ thống học tập LMS và cửa hàng thương mại điện tử.</p>
+
+        <div class="filters" role="group" aria-label="Lọc theo thể loại">
+          <button class="filter-btn active" type="button" data-filter="all">Tất cả</button>
+          <button class="filter-btn" type="button" data-filter="Web Quảng cáo">Web Quảng cáo</button>
+          <button class="filter-btn" type="button" data-filter="Web Học tập">Web Học tập</button>
+          <button class="filter-btn" type="button" data-filter="Web Mua bán">Web Mua bán</button>
+        </div>
+
+        <div class="teachers-grid" id="templatesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="floating-contact" aria-label="Liên hệ nhanh">
+    <a class="float-btn float-call" href="tel:0326046230">Gọi</a>
+    <a class="float-btn float-zalo" href="https://zalo.me/0326046230">Zalo</a>
+  </div>
+
+  <div class="modal" id="cvModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">Chi tiết mẫu website</h2>
+        <button class="close-btn" type="button" aria-label="Đóng" id="closeModal">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const templates = [
+      {
+        id: "web-quang-cao",
+        name: "Mẫu Web Quảng Cáo Pro",
+        initials: "QC",
+        category: "Web Quảng cáo",
+        price: "Từ 1Tr",
+        techStack: "HTML5, CSS3, ES6 Javascript, AOS, SEO Meta Tags",
+        pages: ["Trang chủ (Landing Page)", "Popup Form mua hàng nhanh", "Trang cảm ơn (Thank You Page)"],
+        features: [
+          "Tốc độ load trang cực đỉnh (< 1 giây)",
+          "Thiết kế chuyển động mượt mà khi cuộn trang",
+          "Tích hợp đo lường quảng cáo Facebook Pixel, Google Analytics",
+          "Form liên hệ tự động gửi về Email hoặc Google Sheet",
+          "Chuẩn thiết kế Mobile First"
+        ],
+        description: "Mẫu giao diện Landing Page bán hàng / giới thiệu dự án và dịch vụ được thiết kế tối ưu chuyển đổi tối đa. Hiệu ứng động kích thích thị giác người xem giúp tăng doanh số chạy Ads.",
+        cvImage: "",
+        cardStyle: "premium"
+      },
+      {
+        id: "web-hoc-tap",
+        name: "Mẫu Web Học Tập LMS Pro",
+        initials: "HT",
+        category: "Web Học tập",
+        price: "Từ 1.5Tr",
+        techStack: "React.js (NextJS), TailwindCSS, Node.js (Express), MongoDB, AWS S3",
+        pages: ["Trang chủ", "Danh sách khóa học", "Chi tiết khóa học & Bài học Video", "Trang làm bài kiểm tra trắc nghiệm", "Trang cá nhân học viên", "Dashboard Quản trị viên (Admin)"],
+        features: [
+          "Bảo mật luồng phát video, chống download bài giảng",
+          "Làm bài thi trắc nghiệm online giới hạn thời gian",
+          "Tự động xuất chứng nhận hoàn thành khóa học dạng PDF",
+          "Tích hợp nạp tiền tự động qua QR Code ngân hàng (Cassso)",
+          "Thống kê tiến trình học và doanh thu khóa học trực quan"
+        ],
+        description: "Hệ thống quản lý khóa học bài bản (LMS), đáp ứng đầy đủ nghiệp vụ quản lý đào tạo, bán khóa học trực tuyến. Thích hợp cho cá nhân kinh doanh tri thức và các trung tâm giáo dục.",
+        cvImage: "",
+        cardStyle: "native"
+      },
+      {
+        id: "web-mua-ban",
+        name: "Mẫu Web Mua Bán Fashion Pro",
+        initials: "MB",
+        category: "Web Mua bán",
+        price: "Từ 2Tr",
+        techStack: "Vue.js, Bootstrap 5, Laravel PHP (API), MySQL, JWT Auth",
+        pages: ["Trang chủ", "Cửa hàng & Danh mục", "Chi tiết sản phẩm", "Giỏ hàng", "Trang điền thông tin & Thanh toán QR", "Trang quản trị (Admin) quản lý tồn kho, đơn hàng"],
+        features: [
+          "Bộ lọc sản phẩm siêu nhanh theo màu sắc, kích cỡ, phân loại",
+          "Giỏ hàng Ajax thông minh không reload trang",
+          "Tự động tính phí vận chuyển theo khu vực (GHTK API)",
+          "Quản lý mã giảm giá, chương trình khuyến mãi linh hoạt",
+          "Báo đơn hàng mới tức thì về Telegram nhóm Admin"
+        ],
+        description: "Mẫu website thương mại điện tử chuyên nghiệp, giỏ hàng mượt mà, cấu trúc chuẩn UX/UI giúp nâng cao trải nghiệm mua hàng và giữ chân khách hàng.",
+        cvImage: "",
+        cardStyle: "premium"
+      }
+    ];
+
+    const templatesGrid = document.getElementById("templatesGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const modal = document.getElementById("cvModal");
+    const modalBody = document.getElementById("modalBody");
+    const modalTitle = document.getElementById("modalTitle");
+    const closeModal = document.getElementById("closeModal");
+
+    function listItems(items) {
+      return items.map(item => `<li>${item}</li>`).join("");
+    }
+
+    function renderTemplates(filter = "all") {
+      const visibleTemplates = filter === "all"
+        ? templates
+        : templates.filter(item => item.category === filter);
+
+      if (visibleTemplates.length === 0) {
+        templatesGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--muted); padding: 40px 0;">Không tìm thấy mẫu website phù hợp.</p>`;
+        return;
+      }
+
+      templatesGrid.innerHTML = visibleTemplates.map(item => `
+        <article class="teacher-card">
+          <div class="teacher-photo ${item.cardStyle}">
+            <div class="avatar">${item.initials}</div>
+            <h2>${item.name}</h2>
+          </div>
+          <div class="teacher-body">
+            <div class="tags">
+              <span class="tag">${item.category}</span>
+              <span class="tag">${item.price}</span>
+            </div>
+            <p>${item.description}</p>
+            <div class="teacher-actions">
+              <button class="solid-btn" type="button" data-id="${item.id}">Xem Thông Số Kỹ Thuật</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openTemplateModal(id) {
+      const item = templates.find(temp => temp.id === id);
+      if (!item) return;
+
+      modalTitle.textContent = item.name;
+      
+      const techStackPills = item.techStack.split(", ").map(tech => `<span class="tech-pill">${tech}</span>`).join("");
+
+      modalBody.innerHTML = `
+        <aside class="cv-sidebar">
+          <div class="cv-photo">${item.initials}</div>
+          <h3>${item.category}</h3>
+          <div class="cv-meta">
+            <span>Chi phí tối thiểu: <strong>${item.price}</strong></span>
+            <span>Thời gian bàn giao: 3 - 7 ngày</span>
+          </div>
+          <div class="cv-block">
+            <h3>Công nghệ sử dụng</h3>
+            <div style="margin-top:10px;">
+              ${techStackPills}
+            </div>
+          </div>
+        </aside>
+        <section class="cv-main">
+          <div class="cv-block" style="margin-top:0">
+            <h3>Mô tả chi tiết</h3>
+            <p>${item.description}</p>
+          </div>
+          <div class="cv-block">
+            <h3>Cấu trúc trang (Sitemap)</h3>
+            <ul class="cv-list">
+              ${listItems(item.pages)}
+            </ul>
+          </div>
+          <div class="cv-block">
+            <h3>Các tính năng nổi bật</h3>
+            <ul class="cv-list">
+              ${listItems(item.features)}
+            </ul>
+          </div>
+        </section>
+      `;
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeTemplateModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        renderTemplates(button.dataset.filter);
+      });
+    });
+
+    templatesGrid.addEventListener("click", event => {
+      const btn = event.target.closest("[data-id]");
+      if (btn) openTemplateModal(btn.dataset.id);
+    });
+
+    closeModal.addEventListener("click", closeTemplateModal);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeTemplateModal();
+    });
+    window.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeTemplateModal();
+    });
+
+    renderTemplates();
+  </script>
+</body>
+</html>

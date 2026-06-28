@@ -114,6 +114,12 @@
       background: var(--blue);
       color: var(--white);
     }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
     .nav-cta,
     .btn {
       display: inline-flex;
@@ -495,7 +501,7 @@
     @media (max-width: 640px) {
       .nav { width: min(100% - 24px, 1120px); }
       .brand span:last-child { max-width: 160px; line-height: 1.15; }
-      .nav-cta { min-height: 38px; padding: 0 12px; font-size: 13px; }
+      .nav-cta { min-height: 38px; padding: 0 11px; font-size: 13px; }
       .container { width: min(100% - 24px, 1120px); }
       .page-hero .container { padding: 48px 0; }
       section { padding: 48px 0; }
@@ -527,7 +533,9 @@
         <a href="mau-web.html" class="active">Dự án mẫu</a>
         <a href="bang-gia.html">Bảng giá</a>
       </div>
-      <a class="nav-cta" href="https://zalo.me/0326046230">Zalo: 0326046230</a>
+      <div class="nav-actions">
+        <a class="nav-cta" href="#" data-site-link="zalo">Zalo</a>
+      </div>
     </nav>
   </header>
 
@@ -558,8 +566,8 @@
   </main>
 
   <div class="floating-contact" aria-label="Liên hệ nhanh">
-    <a class="float-btn float-call" href="tel:0326046230">Gọi</a>
-    <a class="float-btn float-zalo" href="https://zalo.me/0326046230">Zalo</a>
+    <a class="float-btn float-call" href="#" data-site-link="phone">Gọi</a>
+    <a class="float-btn float-zalo" href="#" data-site-link="zalo">Zalo</a>
   </div>
 
   <div class="modal" id="cvModal" aria-hidden="true">
@@ -751,5 +759,6 @@
 
     renderTemplates();
   </script>
+  <script src="assets/site.js"></script>
 </body>
 </html>

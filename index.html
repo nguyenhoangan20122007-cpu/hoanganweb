@@ -118,6 +118,12 @@
       background: var(--blue);
       color: var(--white);
     }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
     .nav-cta {
       min-height: 42px;
       display: inline-flex;
@@ -321,6 +327,11 @@
     .price-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
     .price-card {
@@ -800,6 +811,7 @@
       .nav-links { display: none; }
       .hero .container { min-height: auto; padding: 60px 0; }
       .price-grid,
+      .learning-grid,
       .teacher-grid,
       .lead-wrap,
       .modal-body,
@@ -818,7 +830,7 @@
       }
       .nav-cta {
         min-height: 38px;
-        padding: 0 12px;
+        padding: 0 11px;
         font-size: 13px;
       }
       .hero {
@@ -868,7 +880,9 @@
         <a href="mau-web.html">Dự án mẫu</a>
         <a href="bang-gia.html">Bảng giá</a>
       </div>
-      <a class="nav-cta" href="https://zalo.me/0326046230">Zalo: 0326046230</a>
+      <div class="nav-actions">
+        <a class="nav-cta" href="#" data-site-link="zalo">Zalo</a>
+      </div>
     </nav>
   </header>
 
@@ -885,7 +899,7 @@
           </div>
           <div class="hero-actions">
             <a class="btn" href="#register">Gửi yêu cầu thiết kế</a>
-            <a class="btn orange" href="https://zalo.me/0326046230">Nhắn Zalo Ngay</a>
+            <a class="btn orange" href="#" data-site-link="zalo">Nhắn Zalo Ngay</a>
           </div>
           <div class="trust-row">
             <div class="trust-item">Tốc độ siêu nhanh <span>Điểm Google PageSpeed > 90</span></div>
@@ -956,6 +970,44 @@
       </div>
     </section>
 
+    <section class="teachers" id="tin-hoc">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Học kèm công nghệ</p>
+            <h2>Dạy Tin Học Cơ Bản & Lập Trình Giá Rẻ</h2>
+            <p class="section-text">Học theo nhu cầu thực tế, giải thích dễ hiểu, phù hợp người mới bắt đầu hoặc muốn nắm chắc nền tảng để tự học tiếp.</p>
+          </div>
+          <a class="btn" href="#" data-site-link="zalo">Đăng ký học qua Zalo</a>
+        </div>
+
+        <div class="learning-grid">
+          <article class="price-card">
+            <span class="label">Người mới bắt đầu</span>
+            <h3>Tin Học Cơ Bản</h3>
+            <p class="price">15k <small>/ giờ</small></p>
+            <ul>
+              <li>Làm quen máy tính, thư mục, file và thao tác văn phòng.</li>
+              <li>Hướng dẫn Word, Excel, PowerPoint ở mức cơ bản.</li>
+              <li>Cài đặt phần mềm, dùng trình duyệt, email và công cụ học tập.</li>
+              <li>Kèm chậm, dễ hiểu, học theo đúng tốc độ của bạn.</li>
+            </ul>
+          </article>
+          <article class="price-card hot">
+            <span class="label">Nền tảng lập trình</span>
+            <h3>C, Python, JavaScript, MySQL</h3>
+            <p class="price">20k <small>/ giờ</small></p>
+            <ul>
+              <li>Học cú pháp, biến, điều kiện, vòng lặp, hàm và bài tập nền tảng.</li>
+              <li>Thực hành lập trình C, Python và JavaScript từ cơ bản.</li>
+              <li>Học MySQL: tạo bảng, truy vấn, lọc dữ liệu và quan hệ dữ liệu.</li>
+              <li>Hỗ trợ làm bài tập, sửa lỗi code và xây dựng tư duy lập trình.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="teachers" id="templates">
       <div class="container">
         <div class="section-head">
@@ -1018,7 +1070,7 @@
             </label>
             <div class="form-actions">
               <button class="btn" type="submit">Gửi yêu cầu qua Zalo</button>
-              <a class="btn orange" href="mailto:nguyenhoangan20122007@gmail.com">Gửi qua Email</a>
+              <a class="btn orange" href="#" data-site-link="email">Gửi qua Email</a>
             </div>
           </div>
           <div class="form-note" id="formNote">Liên hệ trực tiếp: Zalo 0326046230 | Email: nguyenhoangan20122007@gmail.com</div>
@@ -1028,8 +1080,8 @@
   </main>
 
   <div class="floating-contact" aria-label="Liên hệ nhanh">
-    <a class="float-btn float-call" href="tel:0326046230">Gọi</a>
-    <a class="float-btn float-zalo" href="https://zalo.me/0326046230">Zalo</a>
+    <a class="float-btn float-call" href="#" data-site-link="phone">Gọi</a>
+    <a class="float-btn float-zalo" href="#" data-site-link="zalo">Zalo</a>
   </div>
 
   <div class="modal" id="cvModal" aria-hidden="true">
@@ -1226,10 +1278,11 @@
       const data = new FormData(leadForm);
       const message = `Em muốn nhận tư vấn thiết kế website.%0ATên/Doanh nghiệp: ${encodeURIComponent(data.get("name"))}%0ASĐT/Zalo: ${encodeURIComponent(data.get("phone"))}%0ALoại web: ${encodeURIComponent(data.get("type"))}%0AYêu cầu chi tiết: ${encodeURIComponent(data.get("details"))}`;
       formNote.textContent = "Đang kết nối Zalo...";
-      window.location.href = `https://zalo.me/0326046230?text=${message}`;
+      window.location.href = window.SiteLinks.getZaloMessageUrl(message);
     });
 
     renderTemplates();
   </script>
+  <script src="assets/site.js"></script>
 </body>
 </html>

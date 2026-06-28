@@ -113,6 +113,12 @@
       background: var(--blue);
       color: var(--white);
     }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
     .nav-cta,
     .btn {
       display: inline-flex;
@@ -196,6 +202,11 @@
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .learning-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
     .price-card,
@@ -366,6 +377,7 @@
     @media (max-width: 900px) {
       .nav-links { display: none; }
       .pricing-grid,
+      .learning-pricing-grid,
       .notes { grid-template-columns: 1fr; }
       .cta .container { display: block; }
       .actions { margin-top: 20px; }
@@ -373,7 +385,7 @@
     @media (max-width: 640px) {
       .nav { width: min(100% - 24px, 1120px); }
       .brand span:last-child { max-width: 160px; line-height: 1.15; }
-      .nav-cta { min-height: 38px; padding: 0 12px; font-size: 13px; }
+      .nav-cta { min-height: 38px; padding: 0 11px; font-size: 13px; }
       .container { width: min(100% - 24px, 1120px); }
       .page-hero .container { padding: 48px 0; }
       section { padding: 48px 0; }
@@ -399,7 +411,9 @@
         <a href="mau-web.html">Dự án mẫu</a>
         <a href="bang-gia.html" class="active">Bảng giá</a>
       </div>
-      <a class="nav-cta" href="https://zalo.me/0326046230">Zalo: 0326046230</a>
+      <div class="nav-actions">
+        <a class="nav-cta" href="#" data-site-link="zalo">Zalo</a>
+      </div>
     </nav>
   </header>
 
@@ -475,6 +489,39 @@
       </div>
     </section>
 
+    <section>
+      <div class="container">
+        <h2 class="section-title">Học phí tin học và lập trình</h2>
+        <p class="section-text">Ngoài thiết kế website, tôi nhận dạy kèm tin học cơ bản và các ngôn ngữ lập trình nền tảng với học phí theo giờ, phù hợp người mới bắt đầu.</p>
+
+        <div class="learning-pricing-grid">
+          <article class="price-card">
+            <span class="price-label">Tin học văn phòng</span>
+            <h2>Tin Học Cơ Bản</h2>
+            <p class="price">15k <small>/ giờ</small></p>
+            <ul>
+              <li>Làm quen máy tính, quản lý file và thư mục.</li>
+              <li>Học Word, Excel, PowerPoint ở mức cơ bản.</li>
+              <li>Hướng dẫn dùng trình duyệt, email và công cụ học tập.</li>
+              <li>Phù hợp học sinh, người mới dùng máy tính hoặc cần học lại từ đầu.</li>
+            </ul>
+          </article>
+
+          <article class="price-card featured">
+            <span class="price-label">Lập trình cơ bản</span>
+            <h2>C, Python, JavaScript, MySQL</h2>
+            <p class="price">20k <small>/ giờ</small></p>
+            <ul>
+              <li>Học biến, kiểu dữ liệu, điều kiện, vòng lặp, hàm và mảng.</li>
+              <li>Thực hành bài tập C, Python và JavaScript từ dễ đến khó.</li>
+              <li>Học MySQL: tạo bảng, truy vấn SELECT, WHERE, JOIN cơ bản.</li>
+              <li>Hỗ trợ sửa lỗi code và giải thích tư duy làm bài.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="cta">
       <div class="container">
         <div>
@@ -482,7 +529,7 @@
           <p>Nhận lập trình các hệ thống web phức tạp, Web App theo nghiệp vụ riêng với chi phí tối ưu nhất.</p>
         </div>
         <div class="actions">
-          <a class="btn orange" href="https://zalo.me/0326046230">Nhắn Zalo Tư Vấn</a>
+          <a class="btn orange" href="#" data-site-link="zalo">Nhắn Zalo Tư Vấn</a>
           <a class="btn secondary" href="mau-web.html">Xem kho mẫu web</a>
         </div>
       </div>
@@ -490,8 +537,9 @@
   </main>
 
   <div class="floating-contact" aria-label="Liên hệ nhanh">
-    <a class="float-btn float-call" href="tel:0326046230">Gọi</a>
-    <a class="float-btn float-zalo" href="https://zalo.me/0326046230">Zalo</a>
+    <a class="float-btn float-call" href="#" data-site-link="phone">Gọi</a>
+    <a class="float-btn float-zalo" href="#" data-site-link="zalo">Zalo</a>
   </div>
+  <script src="assets/site.js"></script>
 </body>
 </html>
